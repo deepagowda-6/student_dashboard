@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduNova Student Management Dashboard">
+  <title>EduNova | Student Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div>
+          <strong>EduNova</strong>
+          <span>Student Hub</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-section="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-section="students"><span>♙</span> Students</button>
+        <button class="nav-item" data-section="analytics"><span>◔</span> Analytics</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <span class="mini-icon">✦</span>
+          <div>
+            <strong>Smart Records</strong>
+            <small>Saved locally & securely</small>
+          </div>
+        </div>
+        <button class="nav-item" id="clearAllBtn"><span>⌫</span> Clear All Data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div>
+          <p class="eyebrow">STUDENT MANAGEMENT</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" title="Toggle theme">☾</button>
+          <button class="primary-btn" id="openModalBtn">＋ Add Student</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <span class="hero-pill">✦ Campus intelligence</span>
+          <h2>Manage your students<br><em>beautifully.</em></h2>
+          <p>A modern CRUD dashboard built with HTML, CSS, JavaScript and localStorage.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-ring"></div>
+          <div class="hero-card">
+            <span>ACTIVE RECORDS</span>
+            <strong id="heroCount">0</strong>
+            <small>Students in your workspace</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="stats">
+        <article class="stat-card">
+          <div class="stat-icon">♙</div>
+          <div><span>Total Students</span><strong id="totalStudents">0</strong><small id="totalTrend">Ready to add records</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">✓</div>
+          <div><span>Active Students</span><strong id="activeStudents">0</strong><small>Currently enrolled</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">★</div>
+          <div><span>Average CGPA</span><strong id="averageCgpa">0.00</strong><small>Across all records</small></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon">⌁</div>
+          <div><span>Departments</span><strong id="departmentCount">0</strong><small id="topDepartment">No departments yet</small></div>
+        </article>
+      </section>
+
+      <section class="content-card">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">STUDENT DIRECTORY</span>
+            <h3>All Students <span id="recordBadge">0</span></h3>
+          </div>
+          <button class="secondary-btn" id="exportBtn">⇩ Export CSV</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search by name, ID, email or department..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </div>
+          <select id="departmentFilter">
+            <option value="all">All Departments</option>
+          </select>
+          <select id="yearFilter">
+            <option value="all">All Years</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+          <select id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+          <select id="cgpaFilter">
+            <option value="all">Any CGPA</option>
+            <option value="9">9.0+ Excellent</option>
+            <option value="8">8.0–8.99</option>
+            <option value="7">7.0–7.99</option>
+            <option value="0">Below 7.0</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STUDENT</th>
+                <th>ID</th>
+                <th>DEPARTMENT</th>
+                <th>YEAR</th>
+                <th>CGPA</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">⌕</div>
+            <h4>No students found</h4>
+            <p>Try changing your filters or add a new student record.</p>
+            <button class="primary-btn" id="emptyAddBtn">＋ Add First Student</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="content-card compact-card">
+          <div class="section-head"><div><span class="section-kicker">DISTRIBUTION</span><h3>Departments</h3></div></div>
+          <div id="departmentBars" class="bars"></div>
+        </article>
+        <article class="content-card compact-card">
+          <div class="section-head"><div><span class="section-kicker">PERFORMANCE</span><h3>CGPA Overview</h3></div></div>
+          <div class="cgpa-meter">
+            <div class="meter-track"><div id="cgpaFill" class="meter-fill"></div></div>
+            <div class="meter-labels"><span>0</span><strong id="cgpaMeterValue">0.00 / 10</strong><span>10</span></div>
+          </div>
+          <p class="insight" id="insightText">Add students to unlock performance insights.</p>
+        </article>
+      </section>
+
+      <footer>EduNova • Student Management Dashboard <span>•</span> Built with Vanilla JavaScript & localStorage</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+      <div class="modal-header">
+        <span class="hero-pill">NEW RECORD</span>
+        <h2 id="modalTitle">Add Student</h2>
+        <p>Create a polished student profile in seconds.</p>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <label>Student ID<input id="studentId" required placeholder="e.g. 1VE23CS001"></label>
+          <label>Full Name<input id="studentName" required placeholder="e.g. Ananya Rao"></label>
+          <label>Email<input id="studentEmail" type="email" required placeholder="student@example.com"></label>
+          <label>Phone<input id="studentPhone" required pattern="[0-9+\-\s]{10,15}" placeholder="9876543210"></label>
+          <label>Department
+            <select id="studentDepartment" required>
+              <option value="">Select department</option>
+              <option>CSE</option><option>CSE-AI</option><option>ISE</option><option>ECE</option><option>EEE</option><option>ME</option><option>Civil</option><option>Other</option>
+            </select>
+          </label>
+          <label>Year
+            <select id="studentYear" required>
+              <option value="">Select year</option><option value="1">1st Year</option><option value="2">2nd Year</option><option value="3">3rd Year</option><option value="4">4th Year</option>
+            </select>
+          </label>
+          <label>CGPA<input id="studentCgpa" type="number" min="0" max="10" step="0.01" required placeholder="8.75"></label>
+          <label>Status
+            <select id="studentStatus" required><option>Active</option><option>Inactive</option></select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+          <button type="submit" class="primary-btn" id="saveBtn">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="script.js"></script>
+</body>
+</html>
